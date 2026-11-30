@@ -31,6 +31,7 @@ PAULI = {
     "Y": np.array([[0, -1j], [1j, 0]], dtype=complex),
     "Z": np.array([[1, 0], [0, -1]], dtype=complex),
 }
+INVERSE_DEGREE_CONSTANT = 1 / (2 * math.e * (4 * math.e**2 + 1))
 
 
 def kron_all(factors):
@@ -205,7 +206,7 @@ def geometry_case(words, beta, label):
     d = delta + 1
     k = max(sum(p != "I" for p in word) for word in words)
     c_beta = 1.5 + (2 / 3) * beta * d * d + d * 3 ** k
-    sufficient_threshold = 1 / (100 * math.exp(6) * d ** 8)
+    sufficient_threshold = INVERSE_DEGREE_CONSTANT / d
     correction = covariance - thermal
 
     # Check the actual nonzero triple pattern against both counting bounds.
@@ -259,8 +260,24 @@ def geometry_case(words, beta, label):
     if (label == "proved_temperature_example") != in_proved_regime:
         raise AssertionError("Temperature-regime label disagrees with the explicit threshold")
     if in_proved_regime:
-        assert_psd(bkm - 0.5 * np.eye(m_count), name="HKT lower bound")
-        assert_psd(1.5 * np.eye(m_count) - bkm, name="HKT upper bound")
+        identity = np.eye(m_count)
+        diagonal = np.diag([3 ** sum(letter != "I" for letter in word) for word in words])
+        score_correction = covariance - diagonal
+        score_margin = 0.5 * 3 ** k * identity
+        minima.update({
+            "inverse_degree_curvature_lower_slack": assert_psd(
+                bkm - 0.5 * identity, name="inverse-degree curvature lower bound"
+            ),
+            "inverse_degree_curvature_upper_slack": assert_psd(
+                1.5 * identity - bkm, name="inverse-degree curvature upper bound"
+            ),
+            "score_correction_lower_slack": assert_psd(
+                score_correction + score_margin, name="score diagonal minus correction"
+            ),
+            "score_correction_upper_slack": assert_psd(
+                score_margin - score_correction, name="score diagonal plus correction"
+            ),
+        })
     # This pair commutes as whole operators but has incompatible local axes.
     incompatible_pair = next(
         (i, j) for i in range(m_count) for j in range(i)
@@ -277,6 +294,7 @@ def geometry_case(words, beta, label):
         "interpretation": label,
         "outcomes_enumerated": len(probability),
         "maximum_overlap_degree": delta,
+        "old_sufficient_temperature_threshold": 1 / (100 * math.exp(6) * d ** 8),
         "normalized_curvature_eigenvalue_range": [
             float(bkm_eigenvalues[0]), float(bkm_eigenvalues[-1])
         ],
@@ -307,6 +325,71 @@ def geometry_case(words, beta, label):
             "temperature theorem is inferred."
         ),
     }
+
+
+def first_order_cluster_case(words):
+    """Check the order-one terms from Pauli traces against two finite derivatives."""
+    coefficients = np.array([0.61 * math.cos(i + 0.7) for i in range(len(words))])
+    step = 1e-4
+    positive = gibbs(words, coefficients, step)
+    negative = gibbs(words, coefficients, -step)
+    _, hamiltonian, ops, *_ = positive
+    dimension = len(hamiltonian)
+    curvature_slope = (
+        thermal_matrices(positive, step)[1] - thermal_matrices(negative, -step)[1]
+    ) / (2 * step)
+    score_slope = (
+        enumerate_snapshots(words, positive[0])[-1]
+        - enumerate_snapshots(words, negative[0])[-1]
+    ) / (2 * step)
+    curvature_prediction = np.array([
+        [
+            -real(np.trace(hamiltonian @ (left @ right + right @ left))) / (2 * dimension)
+            for right in ops
+        ]
+        for left in ops
+    ])
+    score_prediction = analytic_snapshot_second(words, -hamiltonian / dimension, ops)
+    if max(np.max(np.abs(curvature_prediction)), np.max(np.abs(score_prediction))) < 0.1:
+        raise AssertionError("First-order fixture needs a nonzero three-Pauli trace")
+    return {
+        "menu": words,
+        "central_difference_step": step,
+        "curvature_derivative_error": assert_close(
+            curvature_slope, curvature_prediction, atol=1e-7, name="curvature Taylor coefficient"
+        ),
+        "score_covariance_derivative_error": assert_close(
+            score_slope, score_prediction, atol=1e-7, name="score covariance Taylor coefficient"
+        ),
+    }
+
+
+def curie_weiss_cases():
+    """Evaluate the size-growing curvature direction by binomial counting."""
+    cases = []
+    for n in (8, 16, 32, 64, 128):
+        magnetizations = np.arange(-n, n + 1, 2)
+        log_multiplicities = np.array([math.log(math.comb(n, a)) for a in range(n + 1)])
+        log_weights = log_multiplicities + 2 * (magnetizations**2 - n) / n
+        weights = np.exp(log_weights - logsumexp(log_weights))
+        assert_close(weights @ magnetizations, 0.0, name="spin-flip symmetric mean")
+        central_probability = weights[np.abs(magnetizations) <= n / 2].sum()
+        central_bound = 0.5 * math.exp((math.log(2) - 1.5) * n)
+        curvature = weights @ magnetizations.astype(float)**2 / n
+        curvature_bound = n * (1 - central_bound) / 4
+        if central_probability > central_bound or curvature < curvature_bound:
+            raise AssertionError("Curie–Weiss witness bound failed")
+        cases.append({
+            "qubits": n,
+            "closed_overlap_degree": 2 * n - 1,
+            "beta": 4 / n,
+            "central_probability": float(central_probability),
+            "central_probability_upper_bound": central_bound,
+            "normalized_hessian_quadratic_form": float(curvature),
+            "score_covariance_quadratic_form": float(curvature + 2),
+            "normalized_hessian_lower_bound": curvature_bound,
+        })
+    return cases
 
 
 def aggregate_difference(p, x, q, y):
@@ -434,9 +517,8 @@ def main():
     geometry = []
     for menu in menus:
         delta = graph_data(menu)[2]
-        beta_hkt = 1 / (100 * math.exp(6) * (delta + 1) ** 8)
         geometry.append(geometry_case(
-            menu, beta_hkt / 2, "proved_temperature_example"
+            menu, INVERSE_DEGREE_CONSTANT / (delta + 1), "proved_temperature_example"
         ))
         geometry.append(geometry_case(
             menu, 0.2, "moderate_temperature_illustration"
@@ -455,6 +537,8 @@ def main():
             "extension of the stated temperature range."
         ),
         "geometry_and_snapshot_cases": geometry,
+        "first_order_cluster_case": first_order_cluster_case(menus[0]),
+        "curie_weiss_cases": curie_weiss_cases(),
         "u_statistic_cases": [u_statistic_case(True), u_statistic_case(False)],
         "sign_mixture": sign_mixture_case(),
     }
@@ -462,8 +546,8 @@ def main():
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(f"All deterministic checks passed. Results: {args.output}")
     print(
-        "Scope: 2–4 qubit geometry and Pauli readout; finite U-statistic moments; "
-        "fixed-source sign-mixture identity."
+        "Scope: inverse-degree curvature and readout, first-order cluster terms, "
+        "Curie–Weiss witness, U-statistic moments, and sign-mixture identity."
     )
 
 

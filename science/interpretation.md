@@ -8,7 +8,7 @@ The measured quantities are local Pauli expectations, but the decision guarantee
 
 The test compares sources without outputting their coefficients. Learning an entire Hamiltonian imposes a different loss function and a different output obligation. The square-root dependence on the number of interactions arises because a quadratic statistic detects the aggregate discrepancy while cancelling its self-noise. It is not obtained by estimating each coordinate to a uniformly small error and taking a union bound.
 
-Noncommutativity is present in the model and in the upper-bound proof. The Hessian of the log partition function is a Duhamel covariance, while a measured observable has ordinary variance. [The covariance proof](covariance-bound.md) bridges these objects with Harris's inequality and a local double-commutator estimate. Treating the two covariance matrices as identical would leave a gap for noncommuting Hamiltonians.
+The Hessian of the log partition function is a Duhamel covariance. The random measurement record has its own covariance, including contributions from axis choices. The [cluster proof](inverse-degree-window.md) estimates these matrices from their respective moments and uses the same Pauli trace constraint in both estimates.
 
 The matching converse is deliberately commuting. A hard commuting subfamily is sufficient to lower-bound the entire quantum model. It establishes that entangling measurements cannot improve the worst-case order of the copy rate; it does not rule out better constants or easier particular pairs.
 
@@ -35,9 +35,9 @@ The coefficient cube also fixes an energy scale. Rescaling the Hamiltonian witho
 
 ## Temperature, finite examples and useful scope
 
-The sufficient threshold $`\beta_*=[100e^6(\Delta+1)^8]^{-1}`$ is small, even at modest overlap degree. It comes from an existing uniform high-temperature theorem rather than a claim of a physically sharp transition. The result is a sharp asymptotic copy law within that window. It does not by itself establish experimentally economical sample constants or applicability near a critical point.
+The sufficient threshold $`\beta_*=c/(\Delta+1)`$ widens the certified inverse-temperature window. A [Curie–Weiss menu](inverse-degree-window.md#why-the-degree-scale-matters) shows uniform curvature and score covariance can grow with the degree once the constant multiplier increases. This witnesses an order limit for those estimates. The range of successful tests using other statistics is open.
 
-The proof separates the roles of its ingredients. Uniform log-partition curvature converts trace separation to a moment signal; controlled ordinary and snapshot covariance controls noise. A broader thermal regime would require justified versions of these properties. Checking a few endpoints or a finite numerical grid cannot certify uniform curvature for every unknown pair in a family. The [finite examples](../verification/README.md) are consequently labelled by their tested temperature and by whether they fall inside the stated sufficient window.
+The proof separates the roles of its ingredients. Uniform log-partition curvature converts trace separation to a moment signal; the bounded covariance of actual Pauli scores controls noise. A broader thermal regime would require justified versions of these properties. Checking a few endpoints or a finite numerical grid cannot certify uniform curvature for every unknown pair in a family. The [finite examples](../verification/README.md) are consequently labelled by their tested temperature and by whether they fall inside the stated sufficient window.
 
 The lower bound imposes a further relation between $`\varepsilon`$, $`\beta`$ and $`M`$. Its weakly biased product states must fit inside the coefficient cube and still be trace-norm separated. This condition is displayed in the main theorem instead of being hidden in asymptotic notation.
 
@@ -49,6 +49,6 @@ With $`M=\Theta(n)`$ and fixed $`k,\Delta`$, the theorem gives order $`\sqrt n/\
 
 ## Attribution and open boundaries
 
-The high-temperature Hessian theorem, Harris inequality, local-Pauli estimators, quadratic mean-testing statistic and random-sign product-testing lower-bound mechanism are inherited tools. Their combination here supports the stated optimal comparison theorem for interacting, potentially noncommuting thermal sources. [Related work](../references/RELATED_WORK.md) compares that operational claim with broader Gibbs certification and with classical product testing, including its rare-marginal regimes.
+The spanning-tree cumulant estimate, local Pauli estimators, quadratic mean-testing statistic and random-sign product-testing mechanism are inherited tools. Using the Pauli trace constraint gives the inverse-degree window and degree-independent copy upper prefactor for the interacting, potentially noncommuting sources. [Related work](../references/RELATED_WORK.md) compares that operational claim with broader Gibbs certification and with classical product testing, including its rare-marginal regimes.
 
-Natural questions beyond the theorem include a better justified temperature range, unknown interaction menus and tolerant global comparison. They are separate mathematical problems, not additional claims of this account. The source promise, exact null hypothesis and explicit nonvacuous separation range are part of the result itself.
+Natural questions beyond the theorem include larger temperature constants or a tester beyond the curvature window, unknown interaction menus, and tolerant global comparison. They are separate mathematical problems, not additional claims of this account. The source promise, exact null hypothesis and explicit nonvacuous separation range are part of the result itself.

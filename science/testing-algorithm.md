@@ -11,7 +11,7 @@ Use the [model](model.md) with a known menu of $`M\ge1`$ distinct nonidentity Pa
 **(1)**
 
 ```math
-0\lt \beta\le\frac{1}{100e^6d^8}.
+0\lt \beta\le\frac{1}{2e(4e^2+1)d}.
 ```
 
 For $`0\lt \epsilon\le2`$, the promise problem is
@@ -43,9 +43,7 @@ where $`s_u\in\{-1,1\}`$ is the measured sign. The [covariance proof](covariance
 ```math
 \mathbb E_h X=\mu(h),
 \qquad
-0\preceq\mathrm{Cov}_h(X)\preceq C_\beta I_M,
-\qquad
-C_\beta=\frac32+\frac23\beta d^2+d3^k.
+0\preceq\mathrm{Cov}_h(X)\preceq\frac32\,3^k I_M.
 ```
 
 Define the convenient integer majorant
@@ -53,10 +51,10 @@ Define the convenient integer majorant
 **(5)**
 
 ```math
-C_0=2+d3^k.
+C_0=2\cdot3^k.
 ```
 
-Condition (1) implies $`\beta d^2\le1/(100e^6d^6)\lt 3/4`$, so $`C_\beta\lt C_0`$. The implemented test can therefore use $`C_0`$ without evaluating a Gibbs state, partition function, or covariance matrix.
+The tester uses $`C_0`$ without evaluating a Gibbs state, partition function, or covariance matrix.
 
 Independently form a score vector $`Y`$ from a copy of $`\rho_g`$. The measurement axes are independent between the two sources as well as between different copies. Then
 
@@ -201,10 +199,10 @@ Consequently a single run succeeds with probability at least $`5/6`$ on either s
 **(15)**
 
 ```math
-2N=O\!\left(\frac{(2+(\Delta+1)3^k)\sqrt M}{\epsilon^2}\right).
+2N=O\!\left(\frac{3^k\sqrt M}{\epsilon^2}\right).
 ```
 
-For fixed $`k`$ and $`\Delta`$, this is $`O_{k,\Delta}(\sqrt M/\epsilon^2)`$. The numerical constant 512 is chosen for a transparent bound and is not optimized.
+At fixed $`k`$ this is $`O_k(\sqrt M/\epsilon^2)`$, uniformly in the overlap degree within (1). The numerical constant 512 is chosen for a transparent bound and is not optimized.
 
 ## Confidence amplification
 
@@ -292,7 +290,7 @@ If $`\epsilon=a/b`$ is a positive rational input, with positive integers $`a,b`$
 4b^2W>a^2N(N-1).
 ```
 
-The sample schedule is also exact: compute $`q=\lceil\sqrt M\rceil`$ by integer square comparisons and take the ceiling of $`512C_0qb^2/a^2`$. Neither the numerical value of $`\beta`$ nor $`e^6`$ is needed in these operations; (1) is a promise about the sources.
+The sample schedule is also exact: compute $`q=\lceil\sqrt M\rceil`$ by integer square comparisons and take the ceiling of $`512C_0qb^2/a^2`$. The numerical value of $`\beta`$ is unnecessary in these operations; (1) is a promise about the sources.
 
 To make the distinction between word and bit costs explicit, let $`B`$ be a constant multiple of
 

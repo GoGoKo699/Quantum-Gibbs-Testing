@@ -4,7 +4,7 @@
 
 The selected educational anchor is **John Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2018**. The section numbers below refer to the author's **2018 prepublication manuscript**, whose front matter is dated January 2018. The [author's book page](https://cs.uwaterloo.ca/~watrous/TQI/) identifies the April 2018 publication and links the [manuscript contents](https://cs.uwaterloo.ca/~watrous/TQI/TQI.frontmatter.pdf) and chapters. The manuscript is linked rather than reproduced here.
 
-Watrous supplies states, measurements, distinguishability, channels, and relative entropy. This project supplies the thermal-family geometry and statistical constructions that connect those foundations to equality testing. Its primary research citations identify the inherited high-temperature theorem, covariance inequality, local estimators, and classical testing mechanisms. Those references support the proofs; the educational route uses one anchor.
+Watrous supplies states, measurements, distinguishability, channels, and relative entropy. This project supplies the thermal-family geometry and statistical constructions that connect those foundations to equality testing. Its primary research citations identify the inherited cluster estimate, local estimators, and classical testing mechanisms. Those references support the proofs; the educational route uses one anchor.
 
 ## Targeted readings
 
@@ -63,7 +63,7 @@ A known menu is stronger than an unknown Hamiltonian being sparse. For example, 
 
 Define the vector mu(h) of expectations of the menu terms. Estimating this vector is physically simple; connecting it to the global state requires the Gibbs promise.
 
-The derivative of the log partition function is minus beta times mu. Its second derivative is a **Duhamel covariance**, obtained by differentiating a matrix exponential. In a commuting model it agrees with the familiar covariance of the interactions. For noncommuting terms it generally differs from ordinary variance. The [thermal geometry](../science/thermal-geometry.md) imports a uniform Hessian bound from Haah–Kothari–Tang in the explicit sufficient high-temperature window. Integrating that bound along the coefficient segment joins its local curvature information into a comparison valid for every pair in the cube.
+The derivative of the log partition function is minus beta times mu. Its second derivative is a **Duhamel covariance**, obtained by differentiating a matrix exponential. In a commuting model it agrees with the familiar covariance of the interactions. For noncommuting terms it generally differs from ordinary variance. The [Pauli cluster proof](../science/inverse-degree-window.md) bounds the normalized Hessian in a window inversely proportional to the overlap degree. First root each spanning tree at a row index. Then use zero total Pauli label to determine one leaf. The saving removes a degree factor from the row sum. Integrating that bound along the coefficient segment joins its local curvature information into a comparison valid for every pair in the cube.
 
 The logarithm of a Gibbs state is its negative scaled Hamiltonian minus a scalar normalization. In the sum of the two relative entropies those scalar terms cancel. Combining this identity with curvature and Pinsker gives
 
@@ -79,7 +79,7 @@ Thus a global unhalved trace-norm gap epsilon forces a squared moment signal of 
 
 Select one of X, Y, Z independently at each active qubit. For an interaction of weight w, its axes are all matched with probability three to the power minus w. Multiply the product of observed signs by three to the power w when they match, and use zero otherwise. The Born rule makes this score an unbiased estimator of that Pauli expectation.
 
-Unbiasedness alone does not bound collective noise across M coordinates. The [covariance proof](../science/covariance-bound.md) first compares Duhamel and ordinary fluctuations using Harris's inequality and a bounded-overlap double commutator. It then controls the extra noise from the local measurement scores. The covariance operator is bounded by a constant depending on locality and overlap, uniformly in M.
+Unbiasedness alone does not bound joint noise across M coordinates. If two strings require conflicting axes on any shared site, their score product is identically zero. If the axes agree, the score product averages to their Pauli product with one factor of three per shared site. The [covariance proof](../science/covariance-bound.md) inserts these actual measurement moments into the same cluster count. The covariance operator is bounded by a constant depending on the maximum Pauli weight.
 
 Acquire independent score vectors from the two sources and subtract them. Use independent measurement axes between sources as well as between copies. Write the resulting differences as Z_i. Their mean is the desired moment difference. The statistic averages inner products between different preparations:
 
@@ -101,7 +101,7 @@ Because the hard input states share a common eigenbasis, reading that basis alre
 
 ## Join the bounds and keep the resources distinct
 
-The matched copy rate is of order square root M divided by epsilon squared in the explicit range stated on the [model page](../science/model.md). The upper bound's temperature window and the lower bound's separation range have different proof roles. The elementary product converse itself works at positive temperature outside the upper-bound window, while matching optimality needs both bounds.
+The matched copy rate is of order square root M divided by epsilon squared in the explicit range stated on the [model page](../science/model.md). The upper bound's temperature window and the lower bound's separation range have different proof roles. The [Curie–Weiss example](../science/inverse-degree-window.md#why-the-degree-scale-matters) shows how a uniform curvature estimate can fail at a larger inverse temperature of the same degree order. The elementary product converse itself works at positive temperature outside the upper-bound window, while matching optimality needs both bounds.
 
 For a linear-size menu and fixed locality/overlap, the copy count grows as square root n. Each copy still requires preparation, local readout, and classical processing. The stated implementation has O(M) working words and a readout/processing workload that can exceed linear order in n. Preparation time and imperfect or drifting sources are not supplied by the copy-access model.
 

@@ -26,10 +26,10 @@ With many terms, a small discrepancy can be spread over many moments. Testing ea
 | Purpose | Route |
 |---|---|
 | Understand the physical and statistical question | Milestones M01–M12, alongside the bridge and [model](../science/model.md). |
-| Understand why local measurements suffice | M13–M24: [thermal geometry](../science/thermal-geometry.md), [covariance bound](../science/covariance-bound.md), and [testing algorithm](../science/testing-algorithm.md). |
+| Understand why local measurements suffice | M13–M24: [thermal geometry](../science/thermal-geometry.md), [Pauli cluster proof](../science/inverse-degree-window.md), [covariance bound](../science/covariance-bound.md), and [testing algorithm](../science/testing-algorithm.md). |
 | Understand the unrestricted quantum lower bound | M25–M28 and [collective lower bound](../science/collective-lower-bound.md). |
 | Understand optimality, costs, and scope together | M29–M30, [interpretation](../science/interpretation.md), and [Related work](../references/RELATED_WORK.md). |
 | Inspect the specialist proofs directly | Start from the exact theorem on the [model page](../science/model.md) and follow its proof links. |
 | Reproduce the finite checks | Use [verification](../verification/README.md); its examples check identities and implementations, while the written arguments establish the universal theorem. |
 
-Keep the theorem's promises visible while studying: both sources belong to the same known-menu Gibbs family, the positive temperature is common and known, the uniform upper bound uses an explicit sufficient high-temperature window, and the matching lower bound has a stated separation range. Copies, local readout work, classical storage, and physical preparation time are different resources. The [LLM reading guide](../llms.txt) maps questions to the authoritative files.
+Keep the theorem's promises visible while studying: both sources belong to the same known-menu Gibbs family, the positive temperature is common and known, the uniform upper bound uses an inverse-degree temperature window, and the matching lower bound has a stated separation range. Copies, local readout work, classical storage, and physical preparation time are different resources. The [LLM reading guide](../llms.txt) maps questions to the authoritative files.

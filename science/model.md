@@ -8,7 +8,7 @@ This page states the promised model and the result. The proof proceeds through [
 
 Fix $`n\geq 1`$ qubits and $`M\geq 1`$ distinct, nonidentity Pauli strings $`P_1,\ldots,P_M`$. A Pauli string is a phase-free tensor product of $`I,X,Y,Z`$; consequently these Hermitian operators are traceless, square to the identity, and are orthogonal in normalized Hilbert–Schmidt inner product. In particular, neither an identity coupling nor a duplicate signed coordinate is included.
 
-Each string has weight at most $`k`$. The support-overlap graph has one vertex per string and an edge whenever two different strings act nontrivially on a common qubit. Write $`\Delta`$ for a bound on its maximum degree and $`d=\Delta+1`$. The theorem treats $`k`$ and $`\Delta`$ as fixed constants; its dependence on them is not suppressed when specifying an implementation.
+Each string has weight at most $`k`$. The support-overlap graph has one vertex per string and an edge whenever two different strings act nontrivially on a common qubit. Write $`\Delta`$ for a bound on its maximum degree and $`d=\Delta+1`$. The matching copy law is stated at fixed $`k,\Delta`$. The upper-bound prefactor is independent of $`\Delta`$ throughout the temperature window below.
 
 For $`h\in[-1,1]^M`$, define
 
@@ -39,23 +39,23 @@ The trace norm here is **unhalved**. Thus the convention often called trace dist
 The supplied value of $`\Delta`$ may be an upper bound. The sufficient uniform temperature condition is
 
 ```math
-0\lt \beta\leq\beta_*:=\frac{1}{100e^6d^8}.
+0\lt \beta\leq\beta_*:=\frac{1}{2e(4e^2+1)d}.
 ```
 
-This is the conservative high-temperature condition imported from the current Haah–Kothari–Tang analysis; it is not claimed to locate an optimal physical boundary. [Thermal geometry](thermal-geometry.md) gives the exact imported statement and the separate elementary treatment of disjoint interactions.
+The [cluster proof](inverse-degree-window.md) gives simultaneous curvature and score covariance bounds. The inverse-degree order is sharp for uniform bounds on those matrices over all menus. The explicit constant is sufficient.
 
 ## Theorem: optimal copy complexity with local readout
 
 **Upper bound.** For every known menu satisfying the stated assumptions and every promised pair at $`0\lt \beta\leq\beta_*`$, a test using independent random single-qubit Pauli measurements succeeds with probability at least $`2/3`$ using
 
 ```math
-O_{k,\Delta}\!\left(\frac{\sqrt M}{\varepsilon^2}\right)
+O_k\!\left(\frac{\sqrt M}{\varepsilon^2}\right)
 ```
 
 total copies. An explicit conservative implementation uses
 
 ```math
-C_0=2+d3^k,
+C_0=2\cdot3^k,
 \qquad
 N=\max\left\{2,\left\lceil
 \frac{512C_0\lceil\sqrt M\rceil}{\varepsilon^2}
@@ -97,7 +97,7 @@ Let $`\mu(h)_a=\mathrm{Tr}(\rho_hP_a)`$. Uniform curvature of the log partition 
 \leq 2\lVert\mu(h)-\mu(g)\rVert_2^2.
 ```
 
-Local measurements provide an unbiased vector of estimates of these moments. Its covariance operator has a dimension-independent bound. This combination permits an unbiased estimate of the **squared difference of the mean vectors**; estimating every coupling accurately is unnecessary for the promised decision problem. The resulting quadratic statistic has null variance proportional to $`M/N^2`$, which gives the $`\sqrt M`$ copy rate.
+Local measurements provide an unbiased vector of estimates of these moments. Its covariance operator has a bound depending only on the maximum Pauli weight. This combination permits an unbiased estimate of the **squared difference of the mean vectors**; estimating every coupling accurately is unnecessary for the promised decision problem. The resulting quadratic statistic has null variance proportional to $`M/N^2`$, which gives the $`\sqrt M`$ copy rate.
 
 For the converse, a bounded-degree graph always contains a large support-disjoint set of strings. Restricting the Hamiltonian to that set embeds independent, weakly biased classical bits. Their random-sign mixture is difficult to distinguish from the maximally mixed state until the same copy scale. Every state in this subfamily is diagonal in one fixed joint basis, so an arbitrary quantum measurement cannot extract more information than its full classical basis record.
 
