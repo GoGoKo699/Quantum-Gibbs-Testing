@@ -6,7 +6,7 @@
     "numpy": "2.3.5",
     "scipy": "1.17.0"
   },
-  "source_script_sha256": "a635352b2ad748772b40832db75ed936347d4de10fc71e5a38086a5737a446a5",
+  "source_script_sha256": "e474c6bc783ac59d07495617f3d41364b035929a480a5f930fe631e0ea947c65",
   "scope": "Finite-dimensional checks of load-bearing identities and selected inequalities, not a proof of asymptotic optimality or a numerical extension of the stated temperature range.",
   "geometry_and_snapshot_cases": [
     {
@@ -27,35 +27,40 @@
         -0.7041855346782419,
         -0.5718457207914305
       ],
-      "beta": 7.378925232512545e-12,
+      "beta": 0.0010032856055969942,
       "interpretation": "proved_temperature_example",
       "outcomes_enumerated": 36,
       "maximum_overlap_degree": 5,
+      "old_sufficient_temperature_threshold": 1.475785046502509e-11,
       "normalized_curvature_eigenvalue_range": [
-        0.999999999994493,
-        1.000000000007483
+        0.9992508746327089,
+        1.0010171654922653
       ],
       "maximum_identity_errors": {
-        "born_probability_sum": 3.3306690738754696e-16,
-        "snapshot_mean": 6.520661663758605e-17,
+        "born_probability_sum": 1.1102230246251565e-16,
+        "snapshot_mean": 4.5644911461639737e-17,
         "snapshot_second_moment": 1.7763568394002505e-15,
-        "bkm_vs_frechet_curvature": 5.551115123125783e-16,
-        "disjoint_covariance_correction": 6.516016377443174e-17
+        "bkm_vs_frechet_curvature": 4.163336342344337e-16,
+        "disjoint_covariance_correction": 7.854536519889127e-17
       },
       "minimum_eigenvalues": {
-        "bkm": 0.9999999999944932,
-        "ordinary_minus_bkm": -2.526510310754152e-16,
-        "harris_slack": -5.341130412242216e-16,
-        "nested_commutator": 2.2035200680018303e-16,
-        "snapshot_covariance": 2.999999999994802,
-        "nested_operator_bound_slack": 287.99999999992184,
-        "covariance_bound_formula_slack": 46.50000000017708
+        "bkm": 0.9992508746327088,
+        "ordinary_minus_bkm": 5.142834720089543e-16,
+        "harris_slack": -5.114892044131238e-16,
+        "nested_commutator": 1.8706569310794797e-17,
+        "snapshot_covariance": 2.9992932996802852,
+        "nested_operator_bound_slack": 287.9893733240839,
+        "covariance_bound_formula_slack": 46.5240785789173,
+        "inverse_degree_curvature_lower_slack": 0.4992508746327089,
+        "inverse_degree_curvature_upper_slack": 0.49898283450773484,
+        "score_correction_lower_slack": 4.498483034555041,
+        "score_correction_upper_slack": 4.497903270292355
       },
-      "snapshot_covariance_operator_norm": 8.999999999999995,
-      "covariance_bound_formula_C_beta": 55.500000000177096,
-      "sufficient_temperature_threshold": 1.475785046502509e-11,
+      "snapshot_covariance_operator_norm": 9.000000275617058,
+      "covariance_bound_formula_C_beta": 55.52407885453433,
+      "sufficient_temperature_threshold": 0.0010032856055969942,
       "within_proved_temperature_regime": true,
-      "snapshot_correction_maximum_absolute_row_sum": 8.000000000011626,
+      "snapshot_correction_maximum_absolute_row_sum": 8.001582863747428,
       "snapshot_correction_row_bound": 54,
       "nested_nonzero_triples": 68,
       "maximum_admissible_triples_at_fixed_i_or_j": 36,
@@ -66,7 +71,7 @@
           "XX"
         ],
         "snapshot_product_expectation": 0.0,
-        "thermal_symmetrized_product_expectation": -1.942890293094024e-16
+        "thermal_symmetrized_product_expectation": 5.441692483565408e-07
       },
       "limitations": "A finite example inside the explicit sufficient temperature regime."
     },
@@ -92,6 +97,7 @@
       "interpretation": "moderate_temperature_illustration",
       "outcomes_enumerated": 36,
       "maximum_overlap_degree": 5,
+      "old_sufficient_temperature_threshold": 1.475785046502509e-11,
       "normalized_curvature_eigenvalue_range": [
         0.8384366800264115,
         1.17737465759758
@@ -114,7 +120,7 @@
       },
       "snapshot_covariance_operator_norm": 9.013326807748847,
       "covariance_bound_formula_C_beta": 60.3,
-      "sufficient_temperature_threshold": 1.475785046502509e-11,
+      "sufficient_temperature_threshold": 0.0010032856055969942,
       "within_proved_temperature_regime": false,
       "snapshot_correction_maximum_absolute_row_sum": 8.376702447280467,
       "snapshot_correction_row_bound": 54,
@@ -153,35 +159,40 @@
         0.08624641158936529,
         0.665043990900604
       ],
-      "beta": 2.1499026390211547e-12,
+      "beta": 0.0008599590905117094,
       "interpretation": "proved_temperature_example",
       "outcomes_enumerated": 216,
       "maximum_overlap_degree": 6,
+      "old_sufficient_temperature_threshold": 4.2998052780423094e-12,
       "normalized_curvature_eigenvalue_range": [
-        0.9999999999980699,
-        1.0000000000023344
+        0.9992279363985798,
+        1.0009333335240604
       ],
       "maximum_identity_errors": {
         "born_probability_sum": 0.0,
-        "snapshot_mean": 3.5074750273498794e-17,
-        "snapshot_second_moment": 3.1086244689504383e-15,
-        "bkm_vs_frechet_curvature": 4.85722573273506e-16,
-        "disjoint_covariance_correction": 9.326787097008873e-17
+        "snapshot_mean": 3.469446951953614e-17,
+        "snapshot_second_moment": 3.552713678800501e-15,
+        "bkm_vs_frechet_curvature": 8.881784197001252e-16,
+        "disjoint_covariance_correction": 6.64333027692315e-17
       },
       "minimum_eigenvalues": {
-        "bkm": 0.9999999999980704,
-        "ordinary_minus_bkm": -1.7792060146179104e-16,
-        "harris_slack": -8.744649992356294e-16,
-        "nested_commutator": 1.1635457976006758e-27,
-        "snapshot_covariance": 2.9999999999984843,
-        "nested_operator_bound_slack": 391.9999999999798,
-        "covariance_bound_formula_slack": 55.50000000007021
+        "bkm": 0.9992279363985797,
+        "ordinary_minus_bkm": 1.7743736529646442e-16,
+        "harris_slack": -3.5213490064256154e-16,
+        "nested_commutator": 9.845376694549965e-19,
+        "snapshot_covariance": 2.9993942813914067,
+        "nested_operator_bound_slack": 391.9918648071644,
+        "covariance_bound_formula_slack": 55.52809095434583,
+        "inverse_degree_curvature_lower_slack": 0.4992279363985798,
+        "inverse_degree_curvature_upper_slack": 0.4990666664759389,
+        "score_correction_lower_slack": 4.498116305977175,
+        "score_correction_upper_slack": 4.497856292764312
       },
-      "snapshot_covariance_operator_norm": 9.000000000000004,
-      "covariance_bound_formula_C_beta": 64.50000000007023,
-      "sufficient_temperature_threshold": 4.2998052780423094e-12,
+      "snapshot_covariance_operator_norm": 9.000001042610922,
+      "covariance_bound_formula_C_beta": 64.52809199695672,
+      "sufficient_temperature_threshold": 0.0008599590905117094,
       "within_proved_temperature_regime": true,
-      "snapshot_correction_maximum_absolute_row_sum": 8.000000000003949,
+      "snapshot_correction_maximum_absolute_row_sum": 8.001580871634633,
       "snapshot_correction_row_bound": 63,
       "nested_nonzero_triples": 112,
       "maximum_admissible_triples_at_fixed_i_or_j": 52,
@@ -192,7 +203,7 @@
           "XXI"
         ],
         "snapshot_product_expectation": 0.0,
-        "thermal_symmetrized_product_expectation": 1.6653345369377348e-16
+        "thermal_symmetrized_product_expectation": 2.5538992007301253e-07
       },
       "limitations": "A finite example inside the explicit sufficient temperature regime."
     },
@@ -222,6 +233,7 @@
       "interpretation": "moderate_temperature_illustration",
       "outcomes_enumerated": 216,
       "maximum_overlap_degree": 6,
+      "old_sufficient_temperature_threshold": 4.2998052780423094e-12,
       "normalized_curvature_eigenvalue_range": [
         0.8090196555683741,
         1.1965982066286514
@@ -244,7 +256,7 @@
       },
       "snapshot_covariance_operator_norm": 9.056875379285664,
       "covariance_bound_formula_C_beta": 71.03333333333333,
-      "sufficient_temperature_threshold": 4.2998052780423094e-12,
+      "sufficient_temperature_threshold": 0.0008599590905117094,
       "within_proved_temperature_regime": false,
       "snapshot_correction_maximum_absolute_row_sum": 8.436118443820291,
       "snapshot_correction_row_bound": 63,
@@ -287,35 +299,40 @@
         0.6324031919853275,
         0.018333814835484744
       ],
-      "beta": 2.1499026390211547e-12,
+      "beta": 0.0008599590905117094,
       "interpretation": "proved_temperature_example",
       "outcomes_enumerated": 1296,
       "maximum_overlap_degree": 6,
+      "old_sufficient_temperature_threshold": 4.2998052780423094e-12,
       "normalized_curvature_eigenvalue_range": [
-        0.9999999999986414,
-        1.0000000000019702
+        0.9994564381920603,
+        1.0007877042907272
       ],
       "maximum_identity_errors": {
-        "born_probability_sum": 2.220446049250313e-16,
-        "snapshot_mean": 5.421010862427522e-17,
-        "snapshot_second_moment": 7.105427357601002e-15,
-        "bkm_vs_frechet_curvature": 5.828670879280705e-16,
-        "disjoint_covariance_correction": 5.2041706411138465e-17
+        "born_probability_sum": 1.1102230246251565e-16,
+        "snapshot_mean": 3.393552799879629e-17,
+        "snapshot_second_moment": 1.0658141036401503e-14,
+        "bkm_vs_frechet_curvature": 5.828670879282072e-16,
+        "disjoint_covariance_correction": 4.284568098356231e-17
       },
       "minimum_eigenvalues": {
-        "bkm": 0.9999999999986413,
-        "ordinary_minus_bkm": -7.423630540012739e-16,
-        "harris_slack": -8.746980875720545e-16,
-        "nested_commutator": -2.247774031990236e-17,
-        "snapshot_covariance": 2.9999999999987703,
-        "nested_operator_bound_slack": 391.9999999999881,
-        "covariance_bound_formula_slack": 55.50000000007022
+        "bkm": 0.9994564381920604,
+        "ordinary_minus_bkm": -5.692987743777493e-16,
+        "harris_slack": -6.685486175410262e-16,
+        "nested_commutator": -4.32812024046082e-17,
+        "snapshot_covariance": 2.999508088300701,
+        "nested_operator_bound_slack": 391.99518979009173,
+        "covariance_bound_formula_slack": 55.52809149889506,
+        "inverse_degree_curvature_lower_slack": 0.49945643819206026,
+        "inverse_degree_curvature_upper_slack": 0.4992122957092732,
+        "score_correction_lower_slack": 4.498679156269637,
+        "score_correction_upper_slack": 4.498267189665942
       },
-      "snapshot_covariance_operator_norm": 8.999999999999998,
-      "covariance_bound_formula_C_beta": 64.50000000007023,
-      "sufficient_temperature_threshold": 4.2998052780423094e-12,
+      "snapshot_covariance_operator_norm": 9.000000498061667,
+      "covariance_bound_formula_C_beta": 64.52809199695672,
+      "sufficient_temperature_threshold": 0.0008599590905117094,
       "within_proved_temperature_regime": true,
-      "snapshot_correction_maximum_absolute_row_sum": 8.00000000000338,
+      "snapshot_correction_maximum_absolute_row_sum": 8.001356019528556,
       "snapshot_correction_row_bound": 63,
       "nested_nonzero_triples": 136,
       "maximum_admissible_triples_at_fixed_i_or_j": 55,
@@ -326,7 +343,7 @@
           "XXII"
         ],
         "snapshot_product_expectation": 0.0,
-        "thermal_symmetrized_product_expectation": 1.3877787807814457e-16
+        "thermal_symmetrized_product_expectation": -3.6529374670968284e-08
       },
       "limitations": "A finite example inside the explicit sufficient temperature regime."
     },
@@ -360,6 +377,7 @@
       "interpretation": "moderate_temperature_illustration",
       "outcomes_enumerated": 1296,
       "maximum_overlap_degree": 6,
+      "old_sufficient_temperature_threshold": 4.2998052780423094e-12,
       "normalized_curvature_eigenvalue_range": [
         0.8616017121198026,
         1.1610859909264224
@@ -382,7 +400,7 @@
       },
       "snapshot_covariance_operator_norm": 9.027564589293274,
       "covariance_bound_formula_C_beta": 71.03333333333333,
-      "sufficient_temperature_threshold": 4.2998052780423094e-12,
+      "sufficient_temperature_threshold": 0.0008599590905117094,
       "within_proved_temperature_regime": false,
       "snapshot_correction_maximum_absolute_row_sum": 8.350162278443335,
       "snapshot_correction_row_bound": 63,
@@ -398,6 +416,71 @@
         "thermal_symmetrized_product_expectation": -0.002618802724137656
       },
       "limitations": "Illustrative moderate-temperature check only; no enlarged temperature theorem is inferred."
+    }
+  ],
+  "first_order_cluster_case": {
+    "menu": [
+      "XI",
+      "ZI",
+      "IX",
+      "IZ",
+      "XX",
+      "YY"
+    ],
+    "central_difference_step": 0.0001,
+    "curvature_derivative_error": 2.740083826502371e-09,
+    "score_covariance_derivative_error": 5.784806411668342e-09
+  },
+  "curie_weiss_cases": [
+    {
+      "qubits": 8,
+      "closed_overlap_degree": 15,
+      "beta": 0.5,
+      "central_probability": 0.0001916719362683136,
+      "central_probability_upper_bound": 0.0007864591812260107,
+      "normalized_hessian_quadratic_form": 7.973473721560499,
+      "score_covariance_quadratic_form": 9.973473721560499,
+      "normalized_hessian_lower_bound": 1.998427081637548
+    },
+    {
+      "qubits": 16,
+      "closed_overlap_degree": 31,
+      "beta": 0.25,
+      "central_probability": 7.409343046971197e-08,
+      "central_probability_upper_bound": 1.2370360874693743e-06,
+      "normalized_hessian_quadratic_form": 15.966397767182126,
+      "score_covariance_quadratic_form": 17.966397767182126,
+      "normalized_hessian_lower_bound": 3.99999505185565
+    },
+    {
+      "qubits": 32,
+      "closed_overlap_degree": 63,
+      "beta": 0.125,
+      "central_probability": 1.580752517996494e-14,
+      "central_probability_upper_bound": 3.060516563403075e-12,
+      "normalized_hessian_quadratic_form": 31.946180392120233,
+      "score_covariance_quadratic_form": 33.94618039212023,
+      "normalized_hessian_lower_bound": 7.999999999975516
+    },
+    {
+      "qubits": 64,
+      "closed_overlap_degree": 127,
+      "beta": 0.0625,
+      "central_probability": 1.0293753651108063e-27,
+      "central_probability_upper_bound": 1.8733523269729137e-23,
+      "normalized_hessian_quadratic_form": 63.903633273733575,
+      "score_covariance_quadratic_form": 65.90363327373358,
+      "normalized_hessian_lower_bound": 16.0
+    },
+    {
+      "qubits": 128,
+      "closed_overlap_degree": 255,
+      "beta": 0.03125,
+      "central_probability": 6.175460473798704e-54,
+      "central_probability_upper_bound": 7.01889788194966e-46,
+      "normalized_hessian_quadratic_form": 127.81762859669016,
+      "score_covariance_quadratic_form": 129.81762859669016,
+      "normalized_hessian_lower_bound": 32.0
     }
   ],
   "u_statistic_cases": [

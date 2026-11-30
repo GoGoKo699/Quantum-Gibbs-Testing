@@ -4,7 +4,7 @@
 
 This repository gives an optimal copy-complexity theorem for comparing two unknown, potentially noncommuting Gibbs states. Both states share a **known menu of $`M`$ bounded-weight Pauli interactions with bounded support-overlap degree**, bounded coupling coefficients, and a common known sufficiently high temperature.
 
-For exact equality versus an unhalved global trace-norm separation $`\varepsilon`$, independent single-qubit Pauli measurements attain
+At fixed interaction weight and overlap degree, for exact equality versus an unhalved global trace-norm separation $`\varepsilon`$, independent single-qubit Pauli measurements attain
 
 ```math
 \Theta\!\left(\frac{\sqrt M}{\varepsilon^2}\right)
@@ -17,23 +17,24 @@ total copies in the explicit matching regime below. An arbitrary collective quan
 Write $`\Delta`$ for the support-overlap degree bound, $`d=\Delta+1`$, and $`\beta`$ for inverse temperature. The sufficient temperature window is
 
 ```math
-0\lt \beta\leq\frac{1}{100e^6d^8}.
+0\lt \beta\leq\frac{1}{2e(4e^2+1)d}.
 ```
 
-The upper bound holds for the promised equality-versus-separation problem throughout this window. The matching lower bound applies when
+Throughout this window the copy upper bound has a prefactor depending only on the maximum Pauli weight. The matching lower bound applies when
 
 ```math
 0\lt \varepsilon\leq
 \min\left\{\frac1{16},\frac{\beta}{8}\sqrt{\frac M d}\right\}.
 ```
 
-Constants depend on fixed interaction weight and overlap degree. The temperature condition is conservative. Both inputs must obey the same known-menu Gibbs promise; this is not certification against arbitrary nonthermal alternatives. The [precise model and theorem](science/model.md) state all quantifiers and resource conventions.
+Constants depend on fixed interaction weight and overlap degree. The inverse-degree window is order-sharp for uniform curvature and score covariance over all such menus. A [Curie–Weiss example](science/inverse-degree-window.md#why-the-degree-scale-matters) exhibits the obstruction. Both inputs must obey the same known-menu Gibbs promise; this is not certification against arbitrary nonthermal alternatives. The [precise model and theorem](science/model.md) state all quantifiers and resource conventions.
 
 ## Results and reading route
 
 | Scientific question | Authoritative account |
 |---|---|
 | What is known, what is unknown, and what is proved? | [Model and main result](science/model.md) |
+| What sets the inverse-temperature window? | [Pauli cluster proof](science/inverse-degree-window.md) |
 | Why can local moments control global thermal-state separation? | [Thermal geometry](science/thermal-geometry.md) |
 | How is noncommuting measurement noise controlled? | [Covariance bound](science/covariance-bound.md) |
 | What is the tester, and what does it cost? | [Testing algorithm](science/testing-algorithm.md) |
@@ -41,9 +42,9 @@ Constants depend on fixed interaction weight and overlap degree. The temperature
 | What does the theorem mean for source comparison? | [Interpretation and limits](science/interpretation.md) |
 | Which ingredients are inherited, and how does this compare with earlier work? | [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib) |
 
-The proof connects uniform high-temperature log-partition curvature to a dimension-independent covariance bound for local Pauli scores. An unbiased quadratic statistic detects a squared moment displacement with variance of order $`M/N^2`$ under equality. A random-sign commuting subfamily supplies the converse against unrestricted quantum measurements. The existing curvature theorem, Harris inequality, Pauli estimator, quadratic statistic and product-testing mechanism are credited in their respective proof pages.
+The Pauli trace constraint fixes one interaction label in each spanning-tree count. This controls both the log-partition Hessian and the covariance of the measured Pauli scores. An unbiased quadratic statistic detects a squared moment displacement with variance of order $`M/N^2`$ under equality. A random-sign commuting subfamily supplies the converse against unrestricted quantum measurements. The [prior-work comparison](references/RELATED_WORK.md) credits the cluster bound and the statistical ingredients.
 
-When $`M`$ is proportional to the qubit count $`n`$, the copy rate is order $`\sqrt n/\varepsilon^2`$. Full-register readout and processing still require order $`n^{3/2}/\varepsilon^2`$ elementary work for fixed locality and success probability. The copy-access model does not establish a physical thermalization-time bound.
+When $`M`$ is proportional to the qubit count $`n`$, the copy rate is order $`\sqrt n/\varepsilon^2`$. Full-register readout and processing use order $`n^{3/2}/\varepsilon^2`$ elementary work for fixed locality and success probability. The copy-access model does not establish a physical thermalization-time bound.
 
 ## Learn the argument
 

@@ -162,9 +162,9 @@ Every source pointer below refers either to the single anchor, **Watrous, *The T
 
 **Dependencies and story role.** M05–M06, M08–M09. This begins the proof with the local response of the thermal model.
 
-**Conceptual connection.** The imported Haah–Kothari–Tang theorem supplies a quantitative curvature window; the project uses its two sides for separation and noise control.
+**Conceptual connection.** Pauli orthogonality gives the infinite-temperature Hessian. The cluster bound controls the correction up to inverse temperature proportional to one over the overlap degree.
 
-**Source pointers.** Watrous Section 1.2.1 for differentiation and convexity; [thermal geometry: inherited Hessian bound](../science/thermal-geometry.md); [Related work](../references/RELATED_WORK.md).
+**Source pointers.** Watrous Section 1.2.1 for differentiation and convexity; [thermal geometry: uniform Hessian bound](../science/thermal-geometry.md#uniform-hessian-bound); [Related work](../references/RELATED_WORK.md).
 
 ### M14: From local curvature to a pairwise comparison
 
@@ -200,19 +200,19 @@ Every source pointer below refers either to the single anchor, **Watrous, *The T
 
 **Conceptual connection.** Thermal sensitivity and measurement fluctuations are related objects, yet their equivalence needs an argument in the interacting quantum case.
 
-**Source pointers.** [Thermal geometry: Duhamel covariance](../science/thermal-geometry.md); [covariance proof: Harris comparison](../science/covariance-bound.md); [interpretation](../science/interpretation.md).
+**Source pointers.** [Thermal geometry: Duhamel covariance](../science/thermal-geometry.md); [covariance proof: measured noise](../science/covariance-bound.md); [interpretation](../science/interpretation.md).
 
-### M17: A local correction controls ordinary fluctuations
+### M17: The Pauli trace constraint improves the cluster count
 
-**Central question.** How does bounded support overlap control the noncommuting correction?
+**Central question.** Why is there one fewer free label in each term of the Hessian row bound?
 
-**Understanding target.** Explain the Harris inequality's double-commutator term, why only overlapping triples contribute, and how graph counting bounds that term in a real coefficient direction.
+**Understanding target.** Distinguish slot labels from occurrence slots. Root a spanning tree at the row, remove one nonroot leaf, and derive its missing Pauli label from the required zero total label. Use that count to explain why the temperature condition is inverse in the degree.
 
-**Dependencies and story role.** M04, M13, M16. This converts thermal curvature into the ordinary variance estimate required for measurement analysis.
+**Dependencies and story role.** M04, M13, M16. This identifies the counting step shared by the curvature and measurement covariance proofs.
 
-**Conceptual connection.** Local operator algebra and sparse overlap replace a bound depending on the full register dimension.
+**Conceptual connection.** Support overlap restricts the other labels, even when the same menu term appears more than once.
 
-**Source pointers.** Watrous Section 1.1.3 for operator norm inequalities; [covariance proof: double commutator and counting](../science/covariance-bound.md); [verification](../verification/README.md).
+**Source pointers.** Watrous Section 1.1.3 for operator norm inequalities; [rooted row count](../science/inverse-degree-window.md#a-rooted-count-for-one-matrix-row); [verification](../verification/README.md).
 
 ### M18: One local readout estimates every menu term
 
@@ -230,13 +230,13 @@ Every source pointer below refers either to the single anchor, **Watrous, *The T
 
 **Central question.** Why does estimating all moments together not introduce uncontrolled directional noise?
 
-**Understanding target.** Distinguish the state's ordinary covariance from the extra randomized measurement covariance, and explain how bounded locality and overlap give an M-independent operator bound.
+**Understanding target.** Derive the joint score moment for compatible, incompatible, and coincident slots. Identify the infinite-temperature baseline and explain how the Pauli trace constraint controls its correction.
 
 **Dependencies and story role.** M09, M17–M18. This completes the upper bound's noise input.
 
-**Conceptual connection.** The thermal fluctuation estimate and the local measurement correction combine into a covariance guarantee for actual score vectors.
+**Conceptual connection.** The overlap degree limits the temperature window. The score covariance bound within that window depends only on the maximum Pauli weight.
 
-**Source pointers.** [Covariance proof: snapshot correction and final bound](../science/covariance-bound.md); [algorithm: conservative covariance majorant](../science/testing-algorithm.md).
+**Source pointers.** [Covariance proof: score moments from one record](../science/covariance-bound.md#score-moments-from-one-record); [algorithm: conservative covariance majorant](../science/testing-algorithm.md).
 
 ### M20: Pairing the two sources
 

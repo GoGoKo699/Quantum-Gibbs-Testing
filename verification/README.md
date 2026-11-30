@@ -31,18 +31,24 @@ The two-, three-, and four-qubit examples contain noncommuting terms and both co
 | Double commutator | Exhaustive nonzero triple pattern, the fixed-index count $`2(\Delta+1)^2`$, and the quadratic-form bound $`8(\Delta+1)^2`$ |
 | Snapshot means and second moments | Complete Born-outcome sum versus the local Pauli formulas |
 | Snapshot correction | Vanishing off the support-overlap graph and row bound $`(\Delta+1)3^k`$ |
-| Full snapshot covariance | Positive semidefiniteness and the stated formula for $`C_\beta`$ on the selected examples |
+| Full snapshot covariance | Positive semidefiniteness and the operator correction to the infinite-temperature score diagonal |
 
 The BKM calculation uses logarithmic means of Gibbs eigenvalues, evaluated with a stable $`\sinh(x)/x`$ formula. The independent curvature calculation differentiates in the coordinates $`\theta=\beta h`$ directly. Neither calculation estimates a tiny Hessian by finite differences and then divides it by $`\beta^2`$.
 
 Each menu is evaluated at two temperatures:
 
-- **Inside the proved regime:** $`\beta`$ is half the explicit sufficient threshold $`[100e^6(\Delta+1)^8]^{-1}`$. The script also checks that the normalized curvature eigenvalues lie between $`1/2`$ and $`3/2`$.
+- **At the proved boundary:** $`\beta=c/(\Delta+1)`$. The script checks that normalized curvature eigenvalues lie between $`1/2`$ and $`3/2`$ and that the score covariance correction has operator norm at most $`3^k/2`$.
 - **Moderate-temperature illustration:** $`\beta=0.2`$ makes the noncommuting effects numerically visible. These finite examples are outside the declared theorem promise. Their passing checks do not establish a larger uniform temperature range.
 
-The distinction is recorded explicitly for every example in `results.json`. At the tiny proved temperatures, differences between ordinary and BKM covariance can be below floating-point resolution. Small negative minimum eigenvalues near machine precision are recorded rather than hidden; the spectral argument in [covariance-bound.md](../science/covariance-bound.md) establishes their exact positivity.
+The distinction is recorded explicitly for every example in `results.json`. The solver records the old sufficient threshold alongside the new one. The spectral Harris and nested-commutator checks provide independent diagnostics in the examples and are unnecessary for the new covariance proof. Tiny signed minimum eigenvalues are reported at the stated tolerance.
 
 One deliberately included case is $`XX`$ paired with $`YY`$. The two operators commute globally, but their local axes conflict, so their two snapshot coordinates never contribute a nonzero product in one local Pauli record. At $`\beta=0.2`$ in the two-qubit example, the enumerated snapshot product expectation is exactly zero, while the thermal symmetrized product expectation is approximately $`0.02134`$. This checks the incompatible-overlap case that would be missed by treating global commutation as product-basis compatibility.
+
+## First-order cluster coefficients and the Curie–Weiss direction
+
+On the two-qubit menu the code compares the derivative at infinite temperature from three-Pauli traces with a centered difference of the exact BKM and score covariance matrices. The fixture includes $`XI,IX,XX`$, so the trace constraint admits a nonzero three-word term. The score derivative uses the full local measurement moments, including incompatible and coincident slots. The finite difference is a diagnostic for the first-order formula. The proof controls all orders.
+
+The [Curie–Weiss witness](../science/inverse-degree-window.md#why-the-degree-scale-matters) is evaluated by binomial magnetization multiplicities on 8 through 128 sites at $`\beta=4/n`$. The reported values check the central-region probability bound and the growing normalized Hessian direction. The score covariance direction differs by two.
 
 ## U-statistic moments
 
@@ -75,7 +81,7 @@ The illustrative bias $`a=0.17`$ makes the second moment visible in double preci
 
 ## Scope
 
-The checks can detect sign, normalization, commutator-counting, local-measurement, and finite-statistic errors. They do not prove dimension-independent estimates, minimax optimality, novelty, or practical sample sizes. In particular, the snapshot constant and the sufficient temperature threshold are conservative analytic guarantees, not constants fitted to these examples.
+The checks can detect sign, normalization, local-measurement, and finite-statistic errors and compare the first cluster coefficients with finite derivatives. They do not prove dimension-independent estimates, minimax optimality, novelty, or practical sample sizes. In particular, the snapshot constant and the sufficient temperature threshold are conservative analytic guarantees, not constants fitted to these examples.
 
 ## Hosted mathematical display
 
